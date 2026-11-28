@@ -1,3 +1,4 @@
 *.step binary
+*.stl binary
 *.glb binary
 *.webp binary

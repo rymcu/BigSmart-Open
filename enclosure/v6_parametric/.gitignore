@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+*.3mf
+out/*_with_hw.step

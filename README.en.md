@@ -4,6 +4,8 @@
 
 RYMCU BigSmart is a smart voice interaction development board based on **ESP32-S3-WROOM-1-N16R8**. It integrates audio, display, camera, sensors, MicroSD storage, battery power, and other peripherals.
 
+> **Recommended Open-Source OS Firmware — [RodakOS](https://github.com/rymcu/rodakos)**: RYMCU's flagship ESP32-S3 touch "Phone OS" firmware built specifically for BigSmart (ESP-IDF 6.0.2 + LVGL 9.3 + Espressif Board Manager), featuring a multi-page Home screen, Lock Screen, Control Center, local wake-word + AEC realtime voice assistant, media/camera/smart apps, SD Recovery OTA, and early-boot USB MSC mode.
+
 ## Key Features
 
 - **MCU**: ESP32-S3-WROOM-1-N16R8 (16 MB Flash + 8 MB PSRAM)
@@ -44,7 +46,21 @@ The BigSmart hardware consists of a mainboard and a microphone/button daughter b
 
 ## Open Source Enclosure Project
 
-The enclosure is open source and can be used directly for 3D printing.
+### Recommended: V6.0 Parametric Enclosure (`enclosure/v6_parametric/`)
+
+A fully parametric Python `build123d` enclosure verified with automated B-rep interference checks for `3D_MainBoard-V6.0` + `mics-keys_2026-06-15` (see [v6_parametric/README.md](enclosure/v6_parametric/README.md)):
+
+- **Standalone handheld + detachable 15° desktop cradle** (`106.0 × 86.0 × 33.2 mm` body; leaves front buttons/mics/RGB, left USB-C/TF card, rear speaker, and camera completely unobstructed).
+- **Support-free FDM printing & 2-SKU fasteners**: 6 print-oriented [STLs](enclosure/v6_parametric/out/stl/) and [STEPs](enclosure/v6_parametric/out/step/) ready to slice; all 19 fasteners use only **M2×5** and **M3×6** pan-head self-tapping screws.
+- **Acoustic echo isolation & glare-free RGB**: `~80%`-open finger-safe oval window for the `3525` speaker matching its factory peel-and-stick foam gasket + `9.6 mm` isolation bay, trimmed dual-mic sound ducts (`1.09 mm` gap for single thin foam seal, clearing `LED1`), seamless `0.60 mm` hidden diffuser pocket for the RGB LED, and corrected wide-bezel-right LCD orientation.
+
+| Multi-View Preview | Acoustic & Detail Close-ups |
+|--------------------|-----------------------------|
+| ![BigSmart V6 parametric enclosure views](enclosure/v6_parametric/out/renders/01_front_rear_left_views.png) | ![BigSmart V6 acoustic and detail close-ups](enclosure/v6_parametric/out/renders/04_detail_fixes.png) |
+
+### Legacy Fusion 360 Enclosure & Website Reference STEPs (`enclosure/` root)
+
+The original Fusion 360 design files (`box.f3d`, `top.f3d`) remain in `enclosure/` for direct 3D printing:
 
 | Top Cover | Bottom Shell |
 |-----------|--------------|
@@ -54,6 +70,7 @@ The `enclosure/` directory also includes STEP models for the mainboard and the m
 
 - `3D_BigSmart_2026-01-15.step`: Mainboard model and source for the website's interactive 3D board model.
 - `3D_bs-mic_2026-02-01.step`: Microphone/button daughter board model.
+- `v6_parametric/refs/`: V6.0 mainboard (`3D_MainBoard-V6.0_2026-08-25.step`), microphone/button board (`mics-keys_2026-06-15.step`), and 2.8" screen reference STEPs.
 
 After modifying the mainboard STEP file, run `pnpm model:build` from `site/` to regenerate `site/public/models/bigsmart-mainboard.glb` and its metadata.
 
@@ -64,7 +81,9 @@ BigSmart-Open/
 ├── hardware/
 │   ├── mainboard/          # Mainboard EDA project and schematics
 │   └── mics-keys/          # Microphone/button board EDA project and schematics
-├── enclosure/              # Fusion 360 enclosure design files
+├── enclosure/
+│   ├── v6_parametric/      # V6.0 parametric enclosure (build123d + STL/STEP/renders)
+│   └── *.f3d / *.step      # Legacy Fusion 360 files & website 3D model source STEP
 ├── docs/
 │   ├── zh/                 # Chinese documentation
 │   └── en/                 # English documentation
@@ -85,14 +104,25 @@ BigSmart-Open/
 | [Hardware Configuration](docs/en/hardware.md) | [硬件配置说明](docs/zh/hardware.md) |
 | [Video Converter User Guide](docs/en/video-converter.md) | [视频转换器使用说明](docs/zh/video-converter.md) |
 
-## Firmware
+## Firmware & Operating System
+
+### Recommended: RodakOS (Open-Source System Firmware)
+
+**[RodakOS (`rymcu/rodakos`)](https://github.com/rymcu/rodakos)** is RYMCU's open-source ESP32-S3 OS firmware designed specifically for BigSmart and is the primary recommended firmware for developers and makers:
+
+- **Touch-First Phone OS Shell**: Built on ESP-IDF 6.0.2, LVGL 9.3, and Espressif Board Manager with multi-page Home screen, folders, Lock Screen, Control Center, and signed appearance/theme packages.
+- **Built-in Apps & On-Demand Hardware Services**: Includes Assistant, Smart, Music, Photos, Camera, Recorder, Files, Clock, Calendar, Gyro, Wake, and System apps; heavy peripherals (codec, camera, voice) open on demand rather than at boot.
+- **Realtime Voice & Connected IoT**: Local wake word with AEC and barge-in, WSS realtime voice sessions, MQTT device control, WebRTC camera/display streaming, immutable Recovery + SD-staged OTA, and early-boot USB MSC mode.
+- **Get Started**: See the [RodakOS repository](https://github.com/rymcu/rodakos) and [Firmware Build & Flash Guide](https://github.com/rymcu/rodakos/blob/main/docs/firmware-download.md).
+
+### Prebuilt Demo Images (Archived in This Repo)
 
 - [RYMCU official firmware](firmware/rymcu-V2.3.28-merged.bin)
 - [Xiaozhi AI official firmware](firmware/xiaozhi-esp32-merged.bin)
 - [Espressif official firmware](firmware/espressif-brookesia-merged.bin)
 - [Firmware flashing guide](firmware/README.en.md)
 
-The recommended image is now `rymcu-V2.3.28-merged.bin`. `rymcu-V2.3.19-merged.bin` remains available as a legacy fallback image.
+For quick prebuilt demo flashing, `rymcu-V2.3.28-merged.bin` is provided alongside `rymcu-V2.3.19-merged.bin` as a legacy fallback image.
 
 ## Feature Showcase
 
